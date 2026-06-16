@@ -1,0 +1,45 @@
+services:
+  jira:
+    build:
+      context: .
+      dockerfile: services/jira/Dockerfile
+    ports:
+      - "${JIRA_SERVER_PORT:-8001}:8001"
+    env_file: .env
+    restart: unless-stopped
+
+  confluence:
+    build:
+      context: .
+      dockerfile: services/confluence/Dockerfile
+    ports:
+      - "${CONFLUENCE_SERVER_PORT:-8002}:8002"
+    env_file: .env
+    restart: unless-stopped
+
+  postgres:
+    build:
+      context: .
+      dockerfile: services/postgres/Dockerfile
+    ports:
+      - "${PG_SERVER_PORT:-8003}:8003"
+    env_file: .env
+    restart: unless-stopped
+
+  grafana:
+    build:
+      context: .
+      dockerfile: services/grafana/Dockerfile
+    ports:
+      - "${GRAFANA_SERVER_PORT:-8004}:8004"
+    env_file: .env
+    restart: unless-stopped
+
+  github:
+    build:
+      context: .
+      dockerfile: services/github/Dockerfile
+    ports:
+      - "${GITHUB_SERVER_PORT:-8005}:8005"
+    env_file: .env
+    restart: unless-stopped

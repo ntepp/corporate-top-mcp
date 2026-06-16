@@ -1,0 +1,17 @@
+[project]
+name = "corporate-top-mcp"
+version = "0.1.0"
+requires-python = ">=3.12"
+
+[tool.uv.workspace]
+members = [
+    "shared",
+    "services/jira",
+    "services/confluence",
+    "services/postgres",
+    "services/grafana",
+    "services/github",
+]
+
+[tool.uv.sources]
+shared = { workspace = true }
